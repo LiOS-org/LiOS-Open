@@ -19,16 +19,17 @@
 
 ### [UI Module](./ROADMAP.md#ui-module)
 
-- [ ] Implement Views
-  - [ ] `nodeMethods.child("view")` : Creates and returns a new `View` instance bound to the element
-  - [ ] `View.create(tagName,instanceName)` : Creates a new view with `tagName` and returns `nodeMethods` instance bound to that element, user can then use it as normal `nodeMethods` instance. If `instanceName` is not passed it defaults to `"default"`
-  - [ ] `View.switch(stateName)` : Switches the view to the provided `stateName`
-- [ ] Implement custom event listeners
-  - [ ] `newchild` : Activates when a new child is created inside the bound node
-  - [ ] `ondelete` : Activates when the bound node is removed
-  - [ ] `childdelete` : Activates when child inside the bound node is removed
-  - [ ] `viewchange` : Only applicable to `view` child and activates when user switches `view`
-  - [ ] `newview` : Only applicable to `view` child and activates when a new view is created
+- [x] Implement Views
+  - [x] `nodeMethods.child("view")` : Creates and returns a new `View` instance bound to the element
+  - [x] `View.create(viewName)` : Creates a new view with name `viewName`
+  - [x] `View.switch(viewName)` : Switches the view to the provided `viewName`
+- [x] Implement custom event listeners
+  - [x] `newchild` : Activates when a new child is created inside the bound node
+  - [x] `ondelete` : Activates when the bound node is removed
+  - [x] `viewchange` : Only applicable to `view` child and activates when user switches `view`
+  - [x] `newview` : Only applicable to `view` child and activates when a new view is created
+  - [x] `deleteview` : Only applicable to `view` child and activates when a view is deleted
+- [ ] Finish Documentation
 
 ## Phase 3:
 

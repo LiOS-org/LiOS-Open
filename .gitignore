@@ -79,3 +79,4 @@ test.html
 config.css
 experiments
 .vscode
+.DS_Store

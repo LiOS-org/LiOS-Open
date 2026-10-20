@@ -1,3 +1,46 @@
+## 1.4.0-alpha-2
+
+## Important: This is an alpha release which means in future we can change implementation, add new feature, modify existing feature or remove a feature entirely without any notification
+
+### UI module
+
+#### New features
+
+##### Views
+
+In `UI` module `views` are special module that makes switching between different UI modes convenient
+
+- `nodeMethods.child("view")`: Creates a new view element and returns a `View` object
+- `View.newView(viewName)`: Creates a new view, `"default"` view is automatically created for you
+- `View.switchView(viewName)`: Switches to the provided view
+- `View.deleteView(tagName)`: Deletes given view 
+- `View.on`: Attaches event listener to the view element
+- `View.off`: De-attaches event listener to the view element
+- `View.getView(viewName)`: Gives you access to a `view` with a method named `child`
+  - `child(tagName)`: Creates the provided element and returns a [nodeMethods](./docs/modules/ui/node-methods.md) instance
+
+##### Custom Event Listeners
+
+Adds 5 new custom event listeners `"newchild", "ondelete", "viewchange", "newview", "deleteview"` which can be used with normal `nodeMethods.on` or `nodeMethods.off`.
+
+- `newchild`: fires when a child element is created directly inside the attached element
+- `ondelete`: fires when a child element is removed directly inside the attached element
+- Currently there are only 3 events applicable to `Views`, and these events are exclusive to `Views`
+  - `viewchange`: fires when a view is switched
+  - `newview`: fires when a new view is created
+  - `deleteview` fires when a view is deleted
+  
+#### Changes
+
+##### UI module
+
+- `nodeMethods.remove`: Now also removes stylesheet generated via the [StyleEngine](./docs/modules/ui/style-engine.md) for that element
+- `nodeMethods.remove(preserveStyle,preserveVDOM)`: Receives 2 new boolean parameters, by default both are false
+  - preserveStyle: removes the element but preserves the style. //Has nothing to do with [StyleEngine.cloneStyle](./docs/modules/ui/style-engine/clone-style.md)
+  - preserveVDOM: removes the element but preserves its `vDOM`
+  - `Note`: `View.switchView` uses `nodeMethods.remove(true,true)`
+
+
 ## 1.4.0-alpha-1
 
 ### New Module: Loader

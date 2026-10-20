@@ -6,8 +6,8 @@
 
 ## UI Module
 - [ ] State manager !!Yet to be planned(TODO and PRD)
-- [ ] Views
-- [ ] Custom event listeners
+- [x] Views
+- [x] Custom event listeners
 - [ ] Rework SVG parser
 - [ ] Lock and unlock mechanism for `vDOM`
 - [ ] methods to add new properties to a `nodeMethods` instance and `vDOM`
@@ -23,7 +23,7 @@
 
 - [ ] Animations
 - [ ] `@media` queries
-- [ ] `nodeMethods.remove` now also removes styles applied via `StyleEngine`
+- [x] `nodeMethods.remove` now also removes styles applied via `StyleEngine`
 - [ ] inlineCSS (untracked)
 - [ ] Update Documentation
 
@@ -41,4 +41,5 @@
 
 <hr>
 
+- [ ] Finish TS declarations
 - [ ] Finish documentation and release

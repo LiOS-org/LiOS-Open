@@ -4,7 +4,7 @@ class ChildController {
     constructor(ruleSheet, node) {
         this.#rule = ruleSheet;
         this.#node = node;
-    }
+    };
 
     set(object) {
         for (const [key, value] of Object.entries(object)) {
@@ -20,6 +20,14 @@ class ChildController {
     };
     reset() {
         this.#rule.style.cssText = "";
+        return this.#node;
+    };
+    remove() {
+        const sheet = this.#rule.parentStyleSheet;
+        const index = [...sheet.cssRules].indexOf(this.#rule);
+        if (index !== -1) {
+            sheet.deleteRule(index);
+        };
         return this.#node;
     };
 };

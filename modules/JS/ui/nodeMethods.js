@@ -1,9 +1,12 @@
 import { elementMethods } from "./elementMethods.js";
 import { element } from "./aboutElement.js";
+import { specialElements } from "./specialElements.js";
+import { EventManager } from "./eventManager.js";
 export class nodeMethods {
     #vDOM;
     #styleEngine;
     #ctx;
+    #eventManagerLoader = false;
     #newNodeMethods = (element, vDOM) => {
         const nm = new nodeMethods(
             () => element,
@@ -11,6 +14,7 @@ export class nodeMethods {
         );
         nm.owner = this.owner;
         nm.initializeExtensions();
+        nm.loadEventManager()
         return nm;
     };
     extensions = {};
@@ -23,13 +27,17 @@ export class nodeMethods {
         this.#styleEngine = styleEngine;
         this.#ctx = context;
     };
-
+    
     initializeExtensions() {
         for (const [name, extension] of Object.entries(this.owner.extensions)) {
             this[name] = extension.method;
-
+            
         };
         this.owner.initFunctions.forEach(fn => fn.call(this, this.#ctx));
+    };
+    loadEventManager() {
+        if (this.#eventManagerLoader) return;
+        this.eventManager = new EventManager(this.#vDOM, this.getElement());
     };
 
     get vDOM() {
@@ -49,7 +57,9 @@ export class nodeMethods {
     };
     child(tagName) {
         const root = this.getElement();
+        tagName = tagName.toLowerCase();
         let childElement;
+        let specialElement = null;
         const svgTags = [
             "svg",
             "path",
@@ -60,6 +70,11 @@ export class nodeMethods {
             "polygon",
             "polyline"
         ];
+        const childVDOM = {
+            tagName: tagName,
+            children: [],
+            parent: this.vDOM
+        };
         if (svgTags.includes(tagName)) {
             childElement = root.appendChild(
                 document.createElementNS(
@@ -67,18 +82,17 @@ export class nodeMethods {
                     tagName
                 )
             );
-        } else {
+        } else if (specialElements.has(tagName)) {
+            const SpecialElementClass = specialElements.get(tagName);
+            childVDOM.parent = null;
+            specialElement =  new SpecialElementClass(this, childVDOM,this.getElement(),this.#newNodeMethods);
+        }else {
             childElement = root.appendChild(
                 document.createElement(tagName)
             );
-        }
-
-        const childVDOM = {
-            tagName: tagName,
-            children: [],
-            parent: this.vDOM
         };
 
+        childVDOM.element = childElement;
         this.vDOM.children.push(childVDOM);
 
         // const nm = new nodeMethods(
@@ -95,7 +109,13 @@ export class nodeMethods {
             handler.call(nm);
         };
 
-        return nm;
+        if(specialElement === null){
+            this.eventManager.specialEventDispatcher("newchild", nm);
+            return nm;
+        } else {
+            this.eventManager.specialEventDispatcher("newchild", specialElement);
+            return specialElement;
+        };
     };
     svg(svgString) {
         const vector = this.child("svg");
@@ -132,23 +152,13 @@ export class nodeMethods {
         }
         return this;
     };
+
     on(event, callback) {
-        const root = this.getElement();
-        this.vDOM.events = this.vDOM.events || {};
-        this.vDOM.events[event] = this.vDOM.events[event] || [];
-        this.vDOM.events[event].push(callback);
-        root.addEventListener(event, callback);
+        this.eventManager.on(event, callback);
         return this;
     };
     off(event, callback) {
-        const root = this.getElement();
-        if (this.vDOM.events && this.vDOM.events[event]) {
-            const index = this.vDOM.events[event].indexOf(callback);
-            if (index > -1) {
-                this.vDOM.events[event].splice(index, 1);
-            }
-        }
-        root.removeEventListener(event, callback);
+        this.eventManager.off(event, callback);
         return this;
     };
     label(value) {
@@ -171,13 +181,18 @@ export class nodeMethods {
         }
         return this;
     };
-    remove() {
+    remove(preserveStyle = false,preserveVDOM = false) {
         const root = this.getElement();
-        if (root.parentElement) {
-            root.parentElement.removeChild(root);
-        }
+        // if (root.parentElement) {
+        //     root.parentElement.removeChild(root);
+        // };
+        root.remove();
+        if (!preserveStyle) {
+            this.style().remove();
+        };
         let parentNode = null;
-        if (this.vDOM.parent) {
+        this.eventManager.specialEventDispatcher("ondelete", this.vDOM);
+        if (this.vDOM.parent && !preserveVDOM) {
             const siblings = this.vDOM.parent.children;
             const index = siblings.indexOf(this.vDOM);
             if (index > -1) {
@@ -185,14 +200,9 @@ export class nodeMethods {
             }
             parentNode = this.vDOM.parent;
         };
+        this.#vDOM = {};
         if (parentNode) {
             this.removeAllListeners();
-            // const nm = new nodeMethods(
-            //     () => root.parentElement,
-            //     parentNode, this.#styleEngine
-            // );
-            // nm.owner = this.owner;
-            // nm.initializeExtensions();
             return this.#newNodeMethods(root.parentElement, parentNode);
         };
         this.removeAllListeners();

@@ -29,24 +29,15 @@ type Table = nodeMethods & {
         title(value: string): nodeMethods
     };
     newRow(): {
-        cell(...values: string | object): nodeMethods,
+        cell(...values: (string | object)[]): nodeMethods,
         elements: nodeMethods[]
     };
 };
 
-type Components = {
+export type Components = {
     button(tag?: "a" | "div"): Button;
     actionButton(tag?: "a" | "div"): ActionButton;
     buttonGroup(): ButtonGroup;
     table: Table;
 };
-export const components: Extension = {
-    metadata: thisExtension.metadata,
-    method: thisExtension.method,
-    initFunction: thisExtension.initFunction
-};
-// declare module "../nodeMethods" {
-//     interface nodeMethods {
-//         components(): Components;
-//     }
-// }
+export const components: Extension<() => Components>;

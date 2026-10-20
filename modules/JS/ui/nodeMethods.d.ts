@@ -1,3 +1,5 @@
+import { View } from "./specialElements/view";
+
 type ClassMethods = {
     add(...classNames: string[]): nodeMethods;
     remove(...classNames: string[]): nodeMethods;
@@ -14,18 +16,18 @@ type Portal = vDOM & {
     mountTarget: HTMLElement,
     element: HTMLElement,
     isPortal: boolean,
-    isConnected:boolean
-}
-
+    isConnected: boolean
+};
 export class nodeMethods {
-    extensions: object;
-    initFunctions: (...args: any[]) => any[];
+    extensions: Record<string, any>;
+    initFunctions: ((...args: any[]) => any)[];
     constructor(getElement: () => HTMLElement, vDOM: object, styleEngine: any, context: object);
     
     get vDOM(): object;
     get styleEngine(): object;
     text(value: string): this;
     child(tagName: string): nodeMethods;
+    child(tagName: "view"): View;
     svg(svgString: string): nodeMethods;
     parent(): nodeMethods;
     style(pseudoState?: string): any;
@@ -41,5 +43,15 @@ export class nodeMethods {
     clear(): this;
     connectPortal(portal: Portal): nodeMethods;
     static newPortal(parent: string, newChild: string): Portal;
-    [key: string]: (...args:any[])=>nodeMethods;
-};
+    [key: string]: any;
+}
+
+import type { OverlaysMethods } from "./extensions/overlays";
+import type { Components } from "./extensions/components";
+import type { Effects } from "./extensions/effects";
+
+export interface nodeMethods {
+    overlays(): OverlaysMethods;
+    components(): Components;
+    effects(): Effects;
+}

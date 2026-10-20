@@ -1,29 +1,29 @@
 import type { nodeMethods } from "../nodeMethods";
+import type { Extension } from "../../ui";
 
-type FrostedGlassOptions = {
-    blur: string;
-    saturation: string;
-    blendMode: string;
-    zIndex: number;
-    background: string
+export type FrostedGlassOptions = {
+    blur?: string;
+    saturation?: string;
+    blendMode?: string;
+    zIndex?: number;
+    background?: string;
 };
-type TextShadowOptions = {
-    color: string;
-    offsetX: string;
-    offsetY: string;
-    blurRadius: string;
-    shadowColor: string;
+
+export type TextShadowOptions = {
+    color?: string;
+    offsetX?: string;
+    offsetY?: string;
+    blurRadius?: string;
+    shadowColor?: string;
 };
-type TextShadowMethods = nodeMethods & {
-    noTextShadowBlur(): TextShadowMethods
+
+export type TextShadowMethods = nodeMethods & {
+    noTextShadowBlur(): TextShadowMethods;
 };
     
-type Effects = {
+export type Effects = {
     frostedGlass(options?: FrostedGlassOptions): nodeMethods;
     textShadow(options?: TextShadowOptions): TextShadowMethods;
 };
-// declare module "../nodeMethods" {
-//     interface nodeMethods {
-//         effects():Effects
-//     }
-// }
+
+export const effects: Extension<() => Effects>;

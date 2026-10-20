@@ -60,6 +60,7 @@ export class ui extends nodeMethods {
         this.constructor.globalInitFunctions.forEach(fn => {
             fn.call(this, context);
         });
+        this.loadEventManager();
         // 
     };
 
@@ -106,6 +107,7 @@ export class ui extends nodeMethods {
     };
     extend(name, extension) { 
         this.#registerExtension(name, extension);
+        return this;
     }
 
     // Static properties for global extensions and init functions

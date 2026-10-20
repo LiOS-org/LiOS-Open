@@ -1,29 +1,76 @@
-import type { liosOpen } from "../../liosOpen";
 import type { nodeMethods } from "./ui/nodeMethods";
-import type { StyleEngine } from "./ui/styleEngine/styleEngine";
 
-export declare interface Extension{
-    method: function,
-    initFunction: function,
-    metadata: object
+export interface ExtensionMetadata {
+    name: string;
+    version?: string;
+    versionCode?: number;
+    api?: {
+        min: number;
+        max: number;
+    };
+    capabilities?: {
+        addsMethods?: boolean;
+        overridesMethods?: boolean;
+        addsProperties?: boolean;
+        [key: string]: any;
+    };
+    [key: string]: any;
+}
+
+export interface Extension<TMethod extends (...args: any[]) => any = (...args: any[]) => any> {
+    method: TMethod;
+    initFunction?: (ctx?: any) => void;
+    metadata?: ExtensionMetadata;
+    [key: string]: any;
+}
+
+export const metadata: {
+    name: string;
+    version: string;
+    apiVersion: number;
+    versionCode: number;
 };
 
-const context = {
-    nodeMethods: {
-        newPortal: nodeMethods.newPortal.bind(nodeMethods)
-    },
-    styleEngine: {
-        cloneStyle: StyleEngine.cloneStyle.bind(StyleEngine),
-        installCSS: StyleEngine.installCSS.bind(StyleEngine),
-        connect: StyleEngine.connect.bind(StyleEngine)
-    }
-};
+export class ui extends nodeMethods {
+    extensions: Record<string, Extension>;
+    initFunctions: ((ctx?: any) => void)[];
 
-export class UI extends nodeMethods{
-    constructor(selector?: string = null);
-    static extend(name: string, extension: Extension): void;
-    create(tagName: string, parent: string): this;
+    constructor(selector?: string | HTMLElement | null);
 
-    static nodeMethods = context.nodeMethods;
-    static styleEngine = context.styleEngine;
-};
+    create(tagName: string, parent?: HTMLElement | string): this;
+
+    extend<K extends string, E extends Extension<any>>(
+        name: K,
+        extension: E
+    ): this & { [P in K]: E["method"] };
+
+    static globalExtensions: Record<string, Extension>;
+    static globalInitFunctions: ((ctx?: any) => void)[];
+
+    static extend<K extends string, E extends Extension<any>>(
+        name: K,
+        extension: E
+    ): this & { [P in K]: E["method"] };
+
+    static nodeMethods: {
+        newPortal: (parent: string, newChild: string) => any;
+    };
+    static styleEngine: {
+        cloneStyle?: any;
+        installCSS: (url: string) => void;
+        connect: (node: any) => any;
+        [key: string]: any;
+    };
+}
+
+import type { OverlaysMethods } from "./ui/extensions/overlays";
+import type { Components } from "./ui/extensions/components";
+import type { Effects } from "./ui/extensions/effects";
+
+export interface ui {
+    overlays(): OverlaysMethods;
+    components(): Components;
+    effects(): Effects;
+}
+
+export { ui as UI };
