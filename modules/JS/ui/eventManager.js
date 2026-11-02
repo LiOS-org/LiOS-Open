@@ -32,7 +32,7 @@ export class EventManager{
                 this.vDOM.events[event].splice(index, 1);
             };
         };
-        if (specialEvents.has(event)) {
+        if (!specialEvents.has(event)) {
             root.removeEventListener(event, callback);
         } else {
             const index = this.vDOM.specialEvents.findIndex((entry) => entry.event === event && entry.callback === callback);

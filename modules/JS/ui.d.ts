@@ -2,9 +2,9 @@ import type { nodeMethods } from "./ui/nodeMethods";
 
 export interface ExtensionMetadata {
     name: string;
-    version?: string;
-    versionCode?: number;
-    api?: {
+    version: string;
+    versionCode: number;
+    api: {
         min: number;
         max: number;
     };
@@ -20,7 +20,7 @@ export interface ExtensionMetadata {
 export interface Extension<TMethod extends (...args: any[]) => any = (...args: any[]) => any> {
     method: TMethod;
     initFunction?: (ctx?: any) => void;
-    metadata?: ExtensionMetadata;
+    metadata: ExtensionMetadata;
     [key: string]: any;
 }
 
@@ -47,10 +47,10 @@ export class ui extends nodeMethods {
     static globalExtensions: Record<string, Extension>;
     static globalInitFunctions: ((ctx?: any) => void)[];
 
-    static extend<K extends string, E extends Extension<any>>(
+    static extend<K extends string, E extends Extension>(
         name: K,
         extension: E
-    ): this & { [P in K]: E["method"] };
+    ): ui & { [P in K]: E["method"] };
 
     static nodeMethods: {
         newPortal: (parent: string, newChild: string) => any;
