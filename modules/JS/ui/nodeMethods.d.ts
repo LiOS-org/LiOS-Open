@@ -10,7 +10,8 @@ type vDOM = {
     children: nodeMethods[],
     parent: null | vDOM,
     text: string,
-    style: any
+    style: any,
+    identifier:string
 };
 type Portal = vDOM & {
     mountTarget: HTMLElement,
@@ -23,7 +24,7 @@ export class nodeMethods {
     initFunctions: ((...args: any[]) => any)[];
     constructor(getElement: () => HTMLElement, vDOM: object, styleEngine: any, context: object);
     
-    get vDOM(): object;
+    get vDOM(): vDOM;
     get styleEngine(): object;
     text(value: string): this;
     child(tagName: string): nodeMethods;
@@ -42,8 +43,8 @@ export class nodeMethods {
     attr(object: object): this;
     clear(): this;
     connectPortal(portal: Portal): nodeMethods;
+    getElement(): HTMLElement;
     static newPortal(parent: string, newChild: string): Portal;
-    [key: string]: any;
 }
 
 import type { OverlaysMethods } from "./extensions/overlays";
