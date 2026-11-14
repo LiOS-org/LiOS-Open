@@ -104,6 +104,8 @@ export class ui extends nodeMethods {
         if (extension.initFunction) {
             this.initFunctions.push(extension.initFunction);
         }
+        // Initiate initOnce
+        extension.initOnce.call(this);
     };
     extend(name, extension) { 
         this.#registerExtension(name, extension);

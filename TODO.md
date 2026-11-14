@@ -48,6 +48,7 @@
   - [ ] If requested keyword is already in the `Set` throw a fetal error, else reserve the keyword, add that property to the `nodeMethods` instance and return that keyword to the extension to be used as either to store values or functions
   - [ ] Extensions should explicitly set `addsProperties` to true in their `metadata.capabilities` section.
   - [ ] `nodeMethods.safeAppendVDOM` a new method that receives 2 parameters, `propertyKey` and `propertyValue`, it checks if the property already exists, if not it unlocks the `vDOM` add `Key` and `Value` then locks the `vDOM` upon success returns the `vDOM`, if the property already exists return `false`
+- [ ] `initOnce` method to run only once when `UI` is initialized, this method should only be called when an extension is registered globally.
 
 ## Phase 4:
 

@@ -14,7 +14,11 @@ export class nodeMethods {
         );
         nm.owner = this.owner;
         nm.initializeExtensions();
-        nm.loadEventManager()
+        nm.loadEventManager();
+        const handler = elementMethods[vDOM.tagName];
+        if (handler) {
+            handler.call(nm);
+        }
         return nm;
     };
     extensions = {};
@@ -58,8 +62,6 @@ export class nodeMethods {
     child(tagName) {
         const root = this.getElement();
         tagName = tagName.toLowerCase();
-        let childElement;
-        let specialElement = null;
         const svgTags = [
             "svg",
             "path",
@@ -75,6 +77,15 @@ export class nodeMethods {
             children: [],
             parent: this.vDOM
         };
+
+        if (specialElements.has(tagName)) {
+            const SpecialElementClass = specialElements.get(tagName);
+            const specialElement = new SpecialElementClass(this, childVDOM, root, this.#newNodeMethods);
+            this.eventManager.specialEventDispatcher("newchild", specialElement);
+            return specialElement;
+        }
+
+        let childElement;
         if (svgTags.includes(tagName)) {
             childElement = root.appendChild(
                 document.createElementNS(
@@ -82,40 +93,18 @@ export class nodeMethods {
                     tagName
                 )
             );
-        } else if (specialElements.has(tagName)) {
-            const SpecialElementClass = specialElements.get(tagName);
-            childVDOM.parent = null;
-            specialElement =  new SpecialElementClass(this, childVDOM,this.getElement(),this.#newNodeMethods);
-        }else {
+        } else {
             childElement = root.appendChild(
                 document.createElement(tagName)
             );
-        };
+        }
 
         childVDOM.element = childElement;
         this.vDOM.children.push(childVDOM);
 
-        // const nm = new nodeMethods(
-        //     () => childElement,
-        //     childVDOM, this.#styleEngine
-        // );
-        // nm.owner = this.owner;
-        // nm.initializeExtensions();
-
-        const handler = elementMethods[tagName];
         const nm = this.#newNodeMethods(childElement, childVDOM);
-
-        if (handler) {
-            handler.call(nm);
-        };
-
-        if(specialElement === null){
-            this.eventManager.specialEventDispatcher("newchild", nm);
-            return nm;
-        } else {
-            this.eventManager.specialEventDispatcher("newchild", specialElement);
-            return specialElement;
-        };
+        this.eventManager.specialEventDispatcher("newchild", nm);
+        return nm;
     };
     svg(svgString) {
         const vector = this.child("svg");
@@ -262,14 +251,10 @@ export class nodeMethods {
     connectPortal(portal) {
         if (portal.isConnected) throw new Error("A portal can only only be connected once.");
         const root = portal.mountTarget;
-        const child = root.appendChild(portal.element)
+        const child = root.appendChild(portal.element);
         portal.parent = this.vDOM;
         portal.isConnected = true;
-        const handler = elementMethods[portal.tagName];
         const nm = this.#newNodeMethods(child, portal);
-        if (handler) {
-            handler.call(nm);
-        };
         this.vDOM.children.push(portal);
         return nm;
     };

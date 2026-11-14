@@ -20,6 +20,7 @@ export interface ExtensionMetadata {
 export interface Extension<TMethod extends (...args: any[]) => any = (...args: any[]) => any> {
     method: TMethod;
     initFunction?: (ctx?: any) => void;
+    initOnce?: (...args: any[]) => any;
     metadata?: ExtensionMetadata;
     [key: string]: any;
 }

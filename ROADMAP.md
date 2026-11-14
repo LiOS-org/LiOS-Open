@@ -14,6 +14,7 @@
 - [ ] Temporary child
 - [ ] Temporary portals
 - [ ] Update Documentation
+- [ ] Implement initialization method `initOnce`
 
 ## UI Extensions
 

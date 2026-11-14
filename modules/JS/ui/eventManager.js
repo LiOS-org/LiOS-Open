@@ -18,7 +18,9 @@ export class EventManager{
         this.vDOM.events[event] = this.vDOM.events[event] || [];
         this.vDOM.events[event].push(callback);
         if (!specialEvents.has(event)) {
-            root.addEventListener(event, callback);
+            if (root) {
+                root.addEventListener(event, callback);
+            }
         } else {
             this.vDOM.specialEvents.push({ event:event, callback:callback });
         };
@@ -32,8 +34,10 @@ export class EventManager{
                 this.vDOM.events[event].splice(index, 1);
             };
         };
-        if (specialEvents.has(event)) {
-            root.removeEventListener(event, callback);
+        if (!specialEvents.has(event)) {
+            if (root) {
+                root.removeEventListener(event, callback);
+            }
         } else {
             const index = this.vDOM.specialEvents.findIndex((entry) => entry.event === event && entry.callback === callback);
             if (index > -1) {

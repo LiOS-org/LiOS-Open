@@ -1,15 +1,49 @@
 import { EventManager } from "../eventManager.js";
-import { nodeMethods } from "../nodeMethods.js";
 import { specialElements } from "../specialElements.js";
+
+function cloneVDOM(source, seen = new WeakMap()) {
+    if (source === null || typeof source !== "object") {
+        return source;
+    }
+    // If it is a DOM node, keep by reference instead of attempting to clone
+    if (typeof source.nodeType === "number" || (typeof Node !== "undefined" && source instanceof Node)) {
+        return source;
+    }
+    if (seen.has(source)) {
+        return seen.get(source);
+    }
+    if (Array.isArray(source)) {
+        const copy = [];
+        seen.set(source, copy);
+        for (let i = 0; i < source.length; i++) {
+            copy[i] = cloneVDOM(source[i], seen);
+        }
+        return copy;
+    }
+    const copy = {};
+    seen.set(source, copy);
+    for (const [key, value] of Object.entries(source)) {
+        if (key === "parent") {
+            // Keep parent reference to avoid traversing/cloning the ancestor tree
+            copy[key] = value;
+        } else if (value && typeof value === "object" && (typeof value.nodeType === "number" || (typeof Node !== "undefined" && value instanceof Node))) {
+            copy[key] = value;
+        } else if (typeof value === "object" && value !== null) {
+            copy[key] = cloneVDOM(value, seen);
+        } else {
+            copy[key] = value;
+        }
+    }
+    return copy;
+}
 
 export class View{
     #instance;
     #newNodeMethods;
-    constructor(instance, sampleVDOM,rootElement,nodeMethodsMaker) {
-        const defaultVDOM = structuredClone(sampleVDOM);
+    constructor(instance, sampleVDOM, rootElement, nodeMethodsMaker) {
         this.#instance = instance;
-        this.childVDOM = structuredClone(sampleVDOM);
-        this.vDOM = structuredClone(sampleVDOM);
+        this.childVDOM = cloneVDOM(sampleVDOM);
+        this.vDOM = cloneVDOM(sampleVDOM);
         this.vDOM.isView = true;
         this.vDOM.views = [];
         this.viewsMap = new Map();
@@ -29,6 +63,16 @@ export class View{
             });
         };
         const viewVDOM = this.viewsMap.get(viewName);
+        const svgTags = [
+            "svg",
+            "path",
+            "circle",
+            "rect",
+            "line",
+            "ellipse",
+            "polygon",
+            "polyline"
+        ];
         return {
             child: (tagName) => {
                 tagName = tagName.toLowerCase();
@@ -37,17 +81,25 @@ export class View{
                         cause: "Nested view elements are not allowed."
                     });
                 };
-                const element = document.createElement(tagName);
-                const newVDOM = structuredClone(this.childVDOM);
+                let element;
+                if (svgTags.includes(tagName)) {
+                    element = document.createElementNS(
+                        "http://www.w3.org/2000/svg",
+                        tagName
+                    );
+                } else {
+                    element = document.createElement(tagName);
+                }
+                const newVDOM = cloneVDOM(this.childVDOM);
                 newVDOM.tagName = tagName;
                 newVDOM.parent = viewVDOM;
                 newVDOM.element = element;
-                const nodeMethodsInstance = new nodeMethods(() => element, newVDOM, this.#instance.styleEngine);
-                nodeMethodsInstance.owner = this.#instance.owner;
+                const nodeMethodsInstance = this.#newNodeMethods(element, newVDOM);
                 viewVDOM.children.push(nodeMethodsInstance.vDOM);
                 if (this.currentView === viewName) {
-                    this.root.appendChild(element);
+                    this.root.insertBefore(element, this.anchor);
                 };
+                this.eventManager.specialEventDispatcher("newchild", nodeMethodsInstance);
                 return nodeMethodsInstance;
             }
         };
@@ -60,7 +112,7 @@ export class View{
             });
         };
         this.vDOM.views.push(viewName);
-        const newVDOM = structuredClone(this.childVDOM);
+        const newVDOM = cloneVDOM(this.childVDOM);
         newVDOM.isView = true;
         newVDOM.parentElement = this.root;
         newVDOM.viewName = viewName;
@@ -103,6 +155,31 @@ export class View{
     off = (event, callback) => {
         this.eventManager.off(event, callback);
         return this;
+    };
+
+    parent = () => {
+        return this.#instance;
+    };
+
+    remove = () => {
+        for (const [_, viewVDOM] of this.viewsMap) {
+            for (const child of viewVDOM.children) {
+                if (child.element && child.element.parentElement) {
+                    child.element.remove();
+                }
+            }
+        }
+        if (this.anchor && this.anchor.parentElement) {
+            this.anchor.remove();
+        }
+        if (this.#instance?.vDOM?.children) {
+            const index = this.#instance.vDOM.children.indexOf(this.vDOM);
+            if (index > -1) {
+                this.#instance.vDOM.children.splice(index, 1);
+            }
+        }
+        this.eventManager.specialEventDispatcher("ondelete", this.vDOM);
+        return this.#instance;
     };
 
     deleteView = (viewName) => {
