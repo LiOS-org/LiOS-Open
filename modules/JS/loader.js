@@ -24,6 +24,9 @@ export class Loader {
                 cause: "location must be either CSS selector or and HTMLElement"
             }));
         };
+        if (!location) {
+            console.warn("[LiOS-Open Loader] Provided location could not be found or resolved in DOM.");
+        }
         this.location = location;
 
         this.#canvas.width = parseFloat(size);
@@ -140,6 +143,10 @@ export class Loader {
     await = async (asyncFunction) => {
         let active = true;
         let result;
+        if (!this.location) {
+            console.warn("[LiOS-Open Loader] Cannot attach loader canvas: location element is null.");
+            return asyncFunction ? await asyncFunction() : undefined;
+        }
         this.location.appendChild(this.#canvas);
         const operation = asyncFunction ? asyncFunction().then(value => {
             result = value;
@@ -159,6 +166,10 @@ export class Loader {
     awaitOutbound = async (asyncFunction) => {
         let active = true;
         let result;
+        if (!this.location) {
+            console.warn("[LiOS-Open Loader] Cannot attach loader canvas: location element is null.");
+            return asyncFunction ? await asyncFunction() : undefined;
+        }
         this.location.appendChild(this.#canvas);
         const operation = asyncFunction ? asyncFunction().then(value => {
             result = value;
@@ -177,6 +188,10 @@ export class Loader {
     awaitStatic = async (asyncFunction) => {
         let active = true;
         let result;
+        if (!this.location) {
+            console.warn("[LiOS-Open Loader] Cannot attach loader canvas: location element is null.");
+            return asyncFunction ? await asyncFunction() : undefined;
+        }
         this.location.appendChild(this.#canvas);
         const operation = asyncFunction ? asyncFunction().then(value => {
             result = value;
