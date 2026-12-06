@@ -5,16 +5,16 @@
 - [ ] Add documentation
 
 ## UI Module
-- [ ] State manager !!Yet to be planned(TODO and PRD)
+- [ ] State manager !!Yet to be planned(TODO and PRD) // Moved to 2.0.x
 - [x] Views
 - [x] Custom event listeners
-- [ ] Rework SVG parser
-- [ ] Lock and unlock mechanism for `vDOM`
-- [ ] methods to add new properties to a `nodeMethods` instance and `vDOM`
+- [ ] Rework SVG parser // Moved to 2.0.x
+- [ ] Lock and unlock mechanism for `vDOM` // Moved to 2.0.x
+- [ ] methods to add new properties to a `nodeMethods` instance and `vDOM` // Moved to 2.0.x
 - [ ] Temporary child
 - [ ] Temporary portals
 - [ ] Update Documentation
-- [ ] Implement initialization method `initOnce`
+- [x] Implement initialization method `initOnce`
 
 ## UI Extensions
 
