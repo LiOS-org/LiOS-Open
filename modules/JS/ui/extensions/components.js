@@ -195,7 +195,7 @@ export const components = {
         };
         return this;
     },
-    initFunction: function (ctx) {
+    initOnce: function (ctx) {
         const buttonsStyle = "../../../css/components/buttons.css";
         const tableStyle = "../../../css/components/table.css";
 

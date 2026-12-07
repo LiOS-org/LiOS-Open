@@ -1,4 +1,5 @@
 import { View } from "./specialElements/view";
+import type { ChildController } from "./styleEngine/styleEngine";
 
 type ClassMethods = {
     add(...classNames: string[]): nodeMethods;
@@ -27,11 +28,11 @@ export class nodeMethods {
     get vDOM(): vDOM;
     get styleEngine(): object;
     text(value: string): this;
-    child(tagName: string): nodeMethods;
+    child(tagName: string,timeout?:number): nodeMethods;
     child(tagName: "view"): View;
     svg(svgString: string): nodeMethods;
     parent(): nodeMethods;
-    style(pseudoState?: string): any;
+    style(pseudoState?: string): ChildController;
     property(object: object): this;
     on(event: string, callback: (...args: any[]) => any): this;
     off(event: string, callback: (...args: any[]) => any): this;
@@ -42,7 +43,7 @@ export class nodeMethods {
     get class(): ClassMethods;
     attr(object: object): this;
     clear(): this;
-    connectPortal(portal: Portal): nodeMethods;
+    connectPortal(portal: Portal,timeout:number): nodeMethods;
     getElement(): HTMLElement;
     static newPortal(parent: string, newChild: string): Portal;
 }

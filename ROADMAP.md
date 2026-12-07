@@ -11,14 +11,10 @@
 - [ ] Rework SVG parser // Moved to 2.0.x
 - [ ] Lock and unlock mechanism for `vDOM` // Moved to 2.0.x
 - [ ] methods to add new properties to a `nodeMethods` instance and `vDOM` // Moved to 2.0.x
-- [ ] Temporary child
-- [ ] Temporary portals
+- [x] Temporary child
+- [x] Temporary portals
 - [ ] Update Documentation
 - [x] Implement initialization method `initOnce`
-
-## UI Extensions
-
-- [ ] New extension `labels`
 
 ## UI: StyleEngine
 
@@ -26,18 +22,6 @@
 - [ ] `@media` queries
 - [x] `nodeMethods.remove` now also removes styles applied via `StyleEngine`
 - [ ] inlineCSS (untracked)
-- [ ] Update Documentation
-
-## Components (UI Extension)
-
-- [ ] Segmented buttons
-- [ ] Advanced methods on tables, improve existing APIs
-- [ ] Update Documentation
-  
-## Overlays (UI Extensions)
-
-- [ ] Toast notifications
-- [ ] Modals
 - [ ] Update Documentation
 
 <hr>

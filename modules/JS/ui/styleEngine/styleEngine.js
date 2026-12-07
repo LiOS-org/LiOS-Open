@@ -44,7 +44,7 @@ export class StyleEngine {
     #styleTag;
     #sheet;
 
-    constructor(vDOM) {
+    constructor() {
         const styleSheet = this.#styleTag = document.createElement("style");
         document.head.appendChild(this.#styleTag);
 

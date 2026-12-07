@@ -59,7 +59,7 @@ export class nodeMethods {
         this.vDOM.text = value;
         return this;
     };
-    child(tagName) {
+    child(tagName,timeout = null) {
         const root = this.getElement();
         tagName = tagName.toLowerCase();
         const svgTags = [
@@ -104,6 +104,12 @@ export class nodeMethods {
 
         const nm = this.#newNodeMethods(childElement, childVDOM);
         this.eventManager.specialEventDispatcher("newchild", nm);
+
+        if (timeout !== null) {
+            setTimeout(() => {
+                nm.remove();
+            }, timeout);
+        };
         return nm;
     };
     svg(svgString) {
@@ -248,7 +254,7 @@ export class nodeMethods {
         this.removeAllListeners();
         return this;
     };
-    connectPortal(portal) {
+    connectPortal(portal,timeout = null) {
         if (portal.isConnected) throw new Error("A portal can only only be connected once.");
         const root = portal.mountTarget;
         const child = root.appendChild(portal.element);
@@ -256,6 +262,13 @@ export class nodeMethods {
         portal.isConnected = true;
         const nm = this.#newNodeMethods(child, portal);
         this.vDOM.children.push(portal);
+
+        if (timeout !== null) {
+            setTimeout(() => {
+                nm.remove();
+            }, timeout);
+        };
+
         return nm;
     };
 

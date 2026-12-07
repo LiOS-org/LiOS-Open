@@ -216,7 +216,7 @@ export const overlays = {
             addsProperties: true
         }
     },
-    initFunction: function (ctx) {
+    initOnce: function (ctx) {
         ctx.styleEngine.installCSS("../../../css/overlays/overlays.css");
     }
 };

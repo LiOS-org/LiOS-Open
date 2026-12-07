@@ -69,7 +69,7 @@ export const effects = {
         }
         return this;
     },
-    initFunction: function (ctx) {
+    initOnce: function (ctx) {
         const effectsCSS = "../../../css/effects/effects.css";
         ctx.styleEngine.installCSS(effectsCSS);
     },

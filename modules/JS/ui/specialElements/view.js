@@ -74,7 +74,7 @@ export class View{
             "polyline"
         ];
         return {
-            child: (tagName) => {
+            child: (tagName,timeout = null) => {
                 tagName = tagName.toLowerCase();
                 if (specialElements.has(tagName)) {
                     throw new Error(`Cannot create "view" inside another "view".`, {
@@ -100,6 +100,11 @@ export class View{
                     this.root.insertBefore(element, this.anchor);
                 };
                 this.eventManager.specialEventDispatcher("newchild", nodeMethodsInstance);
+                if (timeout !== null) {
+                    setTimeout(() => {
+                        nodeMethodsInstance.remove();
+                    }, timeout);
+                };
                 return nodeMethodsInstance;
             }
         };

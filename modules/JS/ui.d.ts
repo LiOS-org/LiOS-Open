@@ -19,11 +19,12 @@ export interface ExtensionMetadata {
 
 export interface Extension<TMethod extends (...args: any[]) => any = (...args: any[]) => any> {
     method: TMethod;
+    /** @deprecated Use `initOnce` instead. `initFunction` runs on every node initialization and will be removed in future updates. */
     initFunction?: (ctx?: any) => void;
-    initOnce?: (...args: any[]) => any;
+    initOnce?: (ctx?: any) => any;
     metadata: ExtensionMetadata;
     [key: string]: any;
-}
+};
 
 export const metadata: {
     name: string;
@@ -57,16 +58,16 @@ export class ui extends nodeMethods {
         newPortal: (parent: string, newChild: string) => any;
     };
     static styleEngine: {
-        cloneStyle?: any;
-        installCSS: (url: string) => void;
-        connect: (node: any) => any;
-        [key: string]: any;
+        cloneStyle: typeof StyleEngine.cloneStyle;
+        installCSS: typeof StyleEngine.installCSS;
+        connect: typeof StyleEngine.connect;
     };
 }
 
 import type { OverlaysMethods } from "./ui/extensions/overlays";
 import type { Components } from "./ui/extensions/components";
 import type { Effects } from "./ui/extensions/effects";
+import { StyleEngine } from "./ui/styleEngine/styleEngine";
 
 export interface ui {
     overlays(): OverlaysMethods;

@@ -62,6 +62,13 @@ export class ui extends nodeMethods {
         });
         this.loadEventManager();
         // 
+
+        // Initialize initOnce
+
+        for (const functions of this.constructor.globalInitOnceFunctions) {
+            console.log(functions)
+            functions.call(this, context);
+        };
     };
 
     create(tagName, parent) {
@@ -103,10 +110,6 @@ export class ui extends nodeMethods {
         this.extensions[name] = extension;
         if (extension.initFunction) {
             this.initFunctions.push(extension.initFunction);
-        }
-        // Initiate initOnce
-        if (extension.initOnce) {
-            extension.initOnce.call(this);
         };
     };
     extend(name, extension) { 
@@ -117,6 +120,7 @@ export class ui extends nodeMethods {
     // Static properties for global extensions and init functions
     static globalExtensions = {};
     static globalInitFunctions = [];
+    static globalInitOnceFunctions = [];
 
     static extend(name, extension) {
         // 🔥 store metadata
@@ -124,6 +128,11 @@ export class ui extends nodeMethods {
 
         if (extension.initFunction) {
             this.globalInitFunctions.push(extension.initFunction)
+        };
+
+         // Store initOnce
+        if (extension.initOnce) {
+            this.globalInitOnceFunctions.push(extension.initOnce);
         };
 
     };

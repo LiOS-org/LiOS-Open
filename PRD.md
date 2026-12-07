@@ -62,9 +62,3 @@ This release cycle aims to provide new modules and add useful APIs in existing m
 - The timeout waits `100ms` to let other batched operation finish then starts the requested timeout.
 - After timeout the childNode is permanently erased from `DOM` as well as `vDOM`, `View` switching or `State Manager` don't preserve temporary child.
 - In case of portals, the connected portal is also permanently removed
-  
-### [UI Extension : Labels](./ROADMAP.md#ui-extensions)
-
-- Must use the `nodeMethods.label` behind the scenes
-- Warn user `label` is a reserved keyword so use `labels` or some other name while installing the extension
-- Also warn user that `nodeMethods.label` currently only supports one `aria-label` at a time and this extension inherits that characteristic.

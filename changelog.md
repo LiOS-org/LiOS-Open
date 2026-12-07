@@ -1,3 +1,34 @@
+## 1.4.0-alpha-3
+
+## Important: This is an alpha release which means in future we can change implementation, add new feature, modify existing feature or remove a feature entirely without any notification
+
+### UI module
+
+#### New features
+
+##### Temporary Child & Temporary Portals
+
+- `nodeMethods.child(tagName, timeout)`: Accepts an optional `timeout` parameter (in milliseconds) to automatically remove the child element after the given duration
+- `View.getView(viewName).child(tagName, timeout)`: Also supports the optional `timeout` parameter
+- `nodeMethods.connectPortal(portal, timeout)`: Accepts an optional `timeout` parameter (in milliseconds) to automatically remove the connected portal after the given duration
+
+##### Extension Initialization (`initOnce`)
+
+- Added `initOnce` for UI extensions to run one-time initialization instead of running on every node (globalExtensions only)
+- Deprecated `initFunction` in favor of `initOnce`
+
+#### Changes
+
+##### UI module
+
+- Improved TypeScript declarations across `UI`, `nodeMethods`, and `StyleEngine` (including `CSSFluent` and `ChildController` autocomplete)
+- Updated built-in extensions (`components`, `effects`, `overlays`) to use `initOnce`
+- Fixed an issue related to native event removal
+
+##### Loader module
+
+- Minor bug fixes
+
 ## 1.4.0-alpha-2
 
 ## Important: This is an alpha release which means in future we can change implementation, add new feature, modify existing feature or remove a feature entirely without any notification
