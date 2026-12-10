@@ -22,6 +22,6 @@ Example svg that is svgString is made and owned by `lucide-icons` and all rights
 
 <div align = "center">
 
-[<- Back: Node Methods](../node-methods.md.md) | 
+[<- Back: Node Methods](../node-methods.md) | 
 
 </div>
