@@ -50,4 +50,4 @@ Use `installFunction` or make your own similar implementation instead of careles
    
    Extensions are installed after an `UI` instance is initiated, that means there is currently no way of installing a `CSS` file that the [StyleEngine](../style-engine.md) can overwrite.
 
-    >**PS**: Will be fixed soon, till then provide a safe `API` using `CSS variables` to overcome this, for reference see the implementation of the [components extension](../../../../modules/JS/ui/extensions/components.js) it always has best practices to build components allowed by the `UI` module.
+    >**PS**: Will be fixed soon, till then provide a safe `API` using `CSS variables` to overcome this, for reference see the implementation of the [components extension](https://github.com/LiOS-org/LiOS-Open/blob/main/modules/JS/ui/extensions/components.js) it always has best practices to build components allowed by the `UI` module.

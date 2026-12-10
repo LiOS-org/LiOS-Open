@@ -32,10 +32,10 @@ A table to route you to every module and its documentation if available.
 
 |Module|Description|Documentation|
 |------|-----------|-------------|
-|UI|A JS DOM based library for all of the UI work you need|[view](./docs/modules/ui.md)|
-|Components| A CSS library with pre-made components, with variables make your work easier|[view](./docs/modules/components.md)|
-|Effects|A CSS library, which provides some class-names, to give you awesome CSS effects to make your design beautiful|[view](./docs/modules/effects.md)|
+|UI|A JS DOM based library for all of the UI work you need|[view](./modules/ui.md)|
+|Components| A CSS library with pre-made components, with variables make your work easier|[view](./modules/components.md)|
+|Effects|A CSS library, which provides some class-names, to give you awesome CSS effects to make your design beautiful|[view](./modules/effects.md)|
 
 </div>
 
-> Note: UI Extensions are moved [here](./docs/modules/ui/ui-extensions/standard-extensions.md) and they are no longer treated as an standalone module.
+> Note: UI Extensions are moved [here](./modules/ui/ui-extensions/standard-extensions.md) and they are no longer treated as an standalone module.
