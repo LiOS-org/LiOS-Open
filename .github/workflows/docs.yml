@@ -41,7 +41,7 @@ jobs:
         working-directory: site
         run: |
           npm install
-          DOCS_SRC=../main-repo/docs node prepare-docs.mjs
+          DOCS_SRC=../main-repo/docs ASSETS_SRC=../main-repo/assets node prepare-docs.mjs
           npm run build
 
       - name: Upload Pages artifact
