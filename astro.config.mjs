@@ -7,6 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'LiOS-Open',
+      favicon: '/favicon.svg',
       social: {
         github: 'https://github.com/LiOS-org/LiOS-Open',
       },
