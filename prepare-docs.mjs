@@ -12,12 +12,19 @@ if (!fs.existsSync(docsSrc)) {
   process.exit(1);
 }
 
-// Copy favicon from main repo assets if present
+// Extract raster JPEG from favicon.svg if embedded (browsers block data: URIs inside SVG favicons)
 const faviconSrc = path.join(assetsSrc, 'favicon', 'favicon.svg');
 if (fs.existsSync(faviconSrc)) {
   fs.mkdirSync(publicDest, { recursive: true });
-  fs.copyFileSync(faviconSrc, path.join(publicDest, 'favicon.svg'));
-  console.log(`Copied favicon from ${faviconSrc}`);
+  const svgContent = fs.readFileSync(faviconSrc, 'utf8');
+  const jpegMatch = svgContent.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/);
+  if (jpegMatch) {
+    fs.writeFileSync(path.join(publicDest, 'favicon.jpg'), Buffer.from(jpegMatch[1], 'base64'));
+    console.log(`Extracted favicon.jpg from ${faviconSrc}`);
+  } else {
+    fs.copyFileSync(faviconSrc, path.join(publicDest, 'favicon.svg'));
+    console.log(`Copied favicon.svg from ${faviconSrc}`);
+  }
 }
 
 fs.rmSync(docsDest, { recursive: true, force: true });
