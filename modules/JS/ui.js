@@ -66,7 +66,6 @@ export class ui extends nodeMethods {
         // Initialize initOnce
 
         for (const functions of this.constructor.globalInitOnceFunctions) {
-            console.log(functions)
             functions.call(this, context);
         };
     };
